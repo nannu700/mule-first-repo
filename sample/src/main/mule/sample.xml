@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="475bdf8e-4b48-4a51-8138-408374ae5d8e" >
+		<http:listener-connection host="localhost" port="8081" />
+	</http:listener-config>
+	<flow name="sampleFlow" doc:id="9186470d-d059-42c4-ac71-1950161ac6d2" >
+		<http:listener doc:name="Listener" doc:id="dc7dc720-c7ba-414b-82ff-5cb1e1463875" config-ref="HTTP_Listener_config" path="/sample"/>
+		<set-payload value='#["It will show how code will use github repo"]' doc:name="Set Payload" doc:id="c111ee22-8761-4d43-93b4-4353bcf5e3c6" />
+		<logger level="INFO" doc:name="Logger" doc:id="f5f19ef1-9bf2-4bdc-9cef-5f8643db5754" message="welcome to training"/>
+	</flow>
+</mule>
